@@ -2,9 +2,9 @@
 name: engram
 description: Persistent memory that survives across sessions and compactions
 distribution: download
-endpoint: https://github.com/balerdis/engram/releases/download/v1.24.0/engram_1.24.0_linux_amd64.tar.gz
-version: 1.24.0
-checksum: sha256:02ce8e5647509d8beccc4a342ded73622a230028c8d1c296bd1fb13dd9ba4b3d
+endpoint: https://github.com/balerdis/engram/releases/download/v1.24.2/engram_1.24.2_linux_amd64.tar.gz
+version: 1.24.2
+checksum: sha256:1d21e8e1bbed5e8849aab0f18997542eb12abf7e5a318c90ca2bb501fb7af28f
 archive_members: [CHANGELOG.md, LICENSE, README.md, engram]
 archive_executable: engram
 argv: [mcp, --tools=agent]
