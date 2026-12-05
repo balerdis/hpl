@@ -67,6 +67,7 @@ def collect_skills(project_root: Path, roots: list[Path]) -> tuple[list[Skill], 
         for path in sorted(root.rglob("SKILL.md"), key=lambda item: item.as_posix()):
             directory_name = path.parent.name
             if directory_name == "_shared" or directory_name == "skill-registry" or directory_name.startswith("sdd-"): continue
+            if any(part.startswith(".") for part in path.relative_to(root).parts): continue  # a hidden directory, such as a CLI's trash
             fields, error = parse_frontmatter(path); relative = path.relative_to(root).as_posix()
             if error: warnings.append(f"WARN {root}/{relative}: {error}"); continue
             assert fields is not None

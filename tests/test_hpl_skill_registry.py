@@ -138,6 +138,18 @@ class HPLSkillRegistryTests(unittest.TestCase):
         self.assertEqual(target.read_text(), "complete\n")
         self.assertFalse(list(target.parent.glob(".registry.md.*.tmp")))
 
+    def test_a_skill_under_a_hidden_directory_is_not_indexed(self) -> None:
+        root = self.workspace / "skills-hidden"
+        for relative, name in ((".trash/1-x/removed", "removed"), ("kept", "kept")):
+            directory = root / relative
+            directory.mkdir(parents=True)
+            (directory / "SKILL.md").write_text(f"---\nname: {name}\ndescription: The {name} skill\n---\n", encoding="utf-8")
+        completed = self.run_generator(root)
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        text = (self.project / ".atl" / "skill-registry.md").read_text(encoding="utf-8")
+        self.assertIn("| `kept` |", text)
+        self.assertNotIn("removed", text)
+
     def test_production_files_and_output_have_no_external_dependency(self) -> None:
         completed = self.run_generator()
         self.assertEqual(completed.returncode, 0, completed.stderr)
